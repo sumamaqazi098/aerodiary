@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
+
 import '../models/journey.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
 import 'app_card.dart';
 
-/// One row in the journey list (used on Home and Stats).
+/// One row in the journey list on Home.
 class JourneyCard extends StatelessWidget {
   final Journey journey;
+  final String unit;
+  final bool showPrice;
   final VoidCallback? onTap;
 
-  const JourneyCard({super.key, required this.journey, this.onTap});
+  const JourneyCard({
+    super.key,
+    required this.journey,
+    this.unit = 'km',
+    this.showPrice = true,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +27,13 @@ class JourneyCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (journey.photo != null) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.memory(journey.photo!, width: 56, height: 56, fit: BoxFit.cover),
+            ),
+            const SizedBox(width: 12),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +44,7 @@ class JourneyCard extends StatelessWidget {
                 Text('${formatDate(journey.date)} · ${journey.airline}',
                     style: AppTextStyles.body, maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 2),
-                Text('${formatNumber(journey.distanceKm)} km · ${journey.duration}',
+                Text('${formatDistance(journey.distanceKm, unit)} · ${journey.duration}',
                     style: AppTextStyles.caption),
               ],
             ),
@@ -44,7 +60,7 @@ class JourneyCard extends StatelessWidget {
                   Text(journey.overall.toStringAsFixed(1), style: AppTextStyles.title),
                 ],
               ),
-              if (journey.price != null)
+              if (showPrice && journey.price != null)
                 Text('Rs ${formatNumber(journey.price!)}', style: AppTextStyles.caption),
             ],
           ),
