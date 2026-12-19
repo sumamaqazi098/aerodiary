@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Camera for journey photos. Android asks the user, and the app handles a denial. -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <application
-        android:label="aerodiary"
+        android:label="AeroDiary"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

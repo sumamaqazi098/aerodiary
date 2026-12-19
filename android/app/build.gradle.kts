@@ -29,6 +29,14 @@ android {
         versionName = flutter.versionName
     }
 
+    // Debug builds skip native symbol stripping, so the full Android NDK
+    // is not needed on this laptop (the app has no C or C++ code).
+    packaging {
+        jniLibs {
+            keepDebugSymbols += "**/*.so"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
